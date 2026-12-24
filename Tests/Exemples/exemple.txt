@@ -1,0 +1,20 @@
+FORMATION : Intelligence artificielle
+
+Chapitre 1 : Python fondamental
+    1.1 Variables
+    1.2 Types de données
+    1.3 Conditions
+    1.4 Boucles
+    1.5 Fonctions
+
+    Exercices :
+        Exercice 1 : Manipulation des variables
+        Exercice 2 : Conditions
+        Exercice 3 : Mini-projet Python
+
+Chapitre 2 : Programmation orientée objet
+    2.1 Classes
+    2.2 Objets
+    2.3 Constructeurs
+    2.4 Héritage
+    2.5 Polymorphisme

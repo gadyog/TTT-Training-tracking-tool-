@@ -1,0 +1,854 @@
+{
+ "titre": "AI Technical Project Manager / AI Delivery Lead",
+ "domaine": "Intelligence artificielle",
+ "niveau": "Intermédiaire",
+ "description": "Du procédural à l'objet, puis au pilotage de projets IA. Fil rouge : un assistant de gestion des risques projet.",
+ "objectif": "Piloter la livraison d'un projet IA de façon techniquement crédible",
+ "modules": [
+  {
+   "titre": "Se préparer",
+   "enfants": [
+    {
+     "type": "chapitre",
+     "titre": "00 · Préparer Linux",
+     "duree": "2 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Ce que vous allez construire"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Pourquoi Linux, et pas votre VM Windows ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Avant de commencer : quatre vérifications"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Étape 1 : télécharger la bonne image"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Étape 2 : créer la machine dans Fusion"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Étape 3 : installer Ubuntu"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Étape 4 : installer les outils"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Étape 5 : installer VS Code"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Étape 6 : récupérer vos fichiers de cours"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Étape 7 : le premier programme"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Étape 8 : prendre une photo de la machine"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Les dix commandes qui suffisent"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Si ça bloque"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le geste à refaire dans chaque chapitre"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Et si demain votre poste est sous Windows ?"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "00A · Python, premiers pas",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Ce que vous savez déjà, ce qui est nouveau"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Comment Python exécute un fichier"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Vérifier que tout est prêt"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Lancer votre premier programme"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Variables : pas de déclaration"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le grand changement visuel : le décalage compte"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Décider : if, elif, else"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Répéter : for et while"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Lire une erreur, sans paniquer"
+      },
+      {
+       "type": "exercice",
+       "titre": "La charge de l'équipe"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "00B · Python, données et fonctions",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "La liste : une file de cases numérotées"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le dictionnaire : des tiroirs étiquetés"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Les deux ensemble : un petit tableau"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La fonction : une machine avec entrées et sortie"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Refuser une valeur : lever une erreur"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Deux raccourcis que vous verrez partout"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Plusieurs fichiers qui se parlent"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Vérifier son code : assert et pytest"
+      },
+      {
+       "type": "exercice",
+       "titre": "Un registre procédural"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Antisèche à garder ouverte"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Le pas vers l'objet",
+   "enfants": [
+    {
+     "type": "chapitre",
+     "titre": "01 · Du procédural à l'objet",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Le Python à connaître pour ce chapitre"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Votre monde actuel : les données voyagent"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "L'idée de l'objet : ranger ensemble ce qui va ensemble"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le même programme, côte à côte"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le mystère de self : c'est votre ancien paramètre"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Ce qui se passe quand vous écrivez r.score()"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La recette de conversion, en 4 gestes"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Faut-il toujours une classe ? Non"
+      },
+      {
+       "type": "exercice",
+       "titre": "Convertir le suivi d'actions"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "02 · Classes et objets",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Le Python à connaître pour ce chapitre"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La classe est le moule, l'objet est la pièce"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Naissance d'un objet"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Une variable est une étiquette, pas une boîte"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Piège n° 1 : la liste partagée"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Piège n° 2 : la valeur par défaut modifiable"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Des objets qui contiennent des objets"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Lire un diagramme de classes en 10 secondes"
+      },
+      {
+       "type": "exercice",
+       "titre": "Enrichir le registre"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "03 · Encapsulation et règles métier",
+     "duree": "5 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Le Python à connaître pour ce chapitre"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le problème : la règle est partout, donc nulle part"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La solution : une seule porte d'entrée"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "@property : une méthode déguisée en donnée"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Une donnée calculée ne se stocke pas"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le cycle de vie est aussi une règle"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Demander, ne pas fouiller"
+      },
+      {
+       "type": "exercice",
+       "titre": "Protéger un budget"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "04 · Composition, héritage, polymorphisme",
+     "duree": "5 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Le Python à connaître pour ce chapitre"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Votre réflexe procédural : la cascade de if"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le déclic : une prise électrique"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Où est passé le if ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le code correspondant"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Composition : « possède un »"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Héritage : « est un »"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Lequel choisir ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Pourquoi cela compte dans un projet IA"
+      },
+      {
+       "type": "exercice",
+       "titre": "La méthode de calcul interchangeable"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Construire proprement",
+   "enfants": [
+    {
+     "type": "chapitre",
+     "titre": "05 · Architecture et tests",
+     "duree": "5 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Le Python à connaître pour ce chapitre"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Une classe qui fait tout"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Trois zones, une règle"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Un appel, de bout en bout"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le code du cas d'usage"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Brancher selon le contexte"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Anatomie d'un bon test"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Quels tests, en quelle quantité ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "SOLID, en une question par lettre"
+      },
+      {
+       "type": "exercice",
+       "titre": "Changer de stockage"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "06 · Git et API",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Git : une histoire que l'on peut relire"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La vie d'une pull request"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Une API est un guichet"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Lancer votre API"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le contrat d'abord"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Ce qui ne doit jamais entrer dans Git"
+      },
+      {
+       "type": "exercice",
+       "titre": "Filtrer par score"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Comprendre l'IA",
+   "enfants": [
+    {
+     "type": "chapitre",
+     "titre": "08 · Comprendre les LLM",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Où se situe un LLM ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Il écrit un morceau à la fois"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Pourquoi il invente"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La fenêtre de contexte : son bureau de travail"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Prompt, RAG ou réentraînement ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Un prompt est une spécification"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Ce que coûte une question"
+      },
+      {
+       "type": "exercice",
+       "titre": "Aiguiller les questions"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "09 · RAG, répondre avec vos documents",
+     "duree": "5 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "L'idée : chercher, puis rédiger"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Deux chaînes, deux rythmes"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Un embedding : une adresse sur la carte du sens"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Découper : ni trop gros, ni trop petit"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Mots exacts et sens : les deux à la fois"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Les droits : filtrer avant, jamais après"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le mini-RAG, en trois gestes"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Diagnostiquer une mauvaise réponse"
+      },
+      {
+       "type": "exercice",
+       "titre": "Le voisin plausible"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "10 · Évaluer une IA",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "La boucle d'évaluation"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "De quoi se compose un bon jeu de test"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Évaluer chaque étage séparément"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Précision et rappel, en une image"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Quelle erreur coûte le plus cher ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "90 %, mais sur combien de questions ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Qui note les réponses ?"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le go/no-go sans moyenne trompeuse"
+      },
+      {
+       "type": "exercice",
+       "titre": "Préparer le comité"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "11 · Agents et outils",
+     "duree": "5 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Trois niveaux d'autonomie"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La boucle de l'agent"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Qui fait quoi pendant un appel d'outil"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "L'agent, côté code"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Où placer l'humain"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "MCP : la prise standard des outils"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Quand un document donne des ordres"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Évaluer un agent : le résultat et le chemin"
+      },
+      {
+       "type": "exercice",
+       "titre": "Agent ou workflow ?"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Piloter",
+   "enfants": [
+    {
+     "type": "chapitre",
+     "titre": "07 · Cadrer un projet IA",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Ce qui change par rapport à un projet classique"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Faut-il de l'IA ? Le filtre à quatre questions"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Notre projet fil rouge, passé au filtre"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Du besoin à l'exploitation : les six phases CPMAI"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "POC, MVP, production : trois questions différentes"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Écrire les critères d'arrêt avant de commencer"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Un business case qui tient debout"
+      },
+      {
+       "type": "exercice",
+       "titre": "Le gain est-il réel ?"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "12 · Sécurité, RGPD et AI Act",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Trois sujets, trois interlocuteurs"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Où l'attaque peut entrer"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "RGPD : le trajet d'une donnée personnelle"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Masquer n'est pas anonymiser"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "AI Act : quatre niveaux"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "AI Act : le calendrier à jour"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Deux usages, deux destins"
+      },
+      {
+       "type": "exercice",
+       "titre": "La demande du directeur"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "13 · Exploiter une IA en production",
+     "duree": "4 h",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Une IA peut se dégrader sans tomber en panne"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Tout ce qui peut changer le résultat"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La chaîne de livraison"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Suivre une question à la trace"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Le tableau de bord à quatre cadrans"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "D'où vient la dérive"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Quand ça tourne mal : le mode dégradé"
+      },
+      {
+       "type": "exercice",
+       "titre": "L'incident du lundi"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      }
+     ]
+    },
+    {
+     "type": "chapitre",
+     "titre": "14 · Piloter le delivery IA avec SAFe",
+     "duree": "21 h 30",
+     "enfants": [
+      {
+       "type": "sousChapitre",
+       "titre": "Ce que l'IA change dans vos rituels"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Planifier de l'incertain : l'entonnoir"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "CPMAI dans un train SAFe"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Un tableau de PI réaliste"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Les rôles autour de vous"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Traduire pour le sponsor"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "L'adoption est un livrable"
+      },
+      {
+       "type": "exercice",
+       "titre": "L'objectif de PI"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "Votre projet fil rouge : l'assembler"
+      },
+      {
+       "type": "sousChapitre",
+       "titre": "La soutenance en 15 minutes"
+      },
+      {
+       "type": "evaluation",
+       "titre": "Vérifiez-vous"
+      },
+      {
+       "type": "projet",
+       "titre": "Projet fil rouge : assistant de gestion des risques",
+       "duree": "17 h 30"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

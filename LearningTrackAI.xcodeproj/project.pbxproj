@@ -1,0 +1,488 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		6B83206B2597B04F1B2F7716 = {
+			isa = PBXBuildFile;
+			fileRef = 8136AB6735D9C3FA3AC9ED6B;
+		};
+		7C1E5A90B3D24F6E8A01C2D3 = {
+			isa = PBXBuildFile;
+			fileRef = 9D2F6BA1C4E35A7F9B12D3E4;
+		};
+		47D4A0BE5045AAE157F15F2D = {
+			isa = PBXBuildFile;
+			fileRef = D8F7D216215B9DFF16E8DD2F;
+		};
+		DA458ED1ADC9E9283C591D47 = {
+			isa = PBXBuildFile;
+			fileRef = F9404B2FA701A4D1A233C2B2;
+		};
+		E321C16D6859731EEC68B97D = {
+			isa = PBXBuildFile;
+			fileRef = 96A86AF2F96D0E02C3C8B455;
+		};
+		1705898B8521218701FDAD00 = {
+			isa = PBXBuildFile;
+			fileRef = 96A86AF2F96D0E02C3C8B455;
+			settings = {
+				ATTRIBUTES = (
+					CodeSignOnCopy,
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		0E189101BACEA949A8B81745 = {
+			isa = PBXBuildFile;
+			fileRef = 96A86AF2F96D0E02C3C8B455;
+		};
+		53E59FFACE936EA788F7CF51 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A4F88DBAEF9549DA27B4E42A;
+			proxyType = 1;
+			remoteGlobalIDString = 6A1E8069AC16A2A70C332F32;
+			remoteInfo = Coeur;
+		};
+		D45B8CE98DFA91F53BED90F7 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A4F88DBAEF9549DA27B4E42A;
+			proxyType = 1;
+			remoteGlobalIDString = 6A1E8069AC16A2A70C332F32;
+			remoteInfo = Coeur;
+		};
+		6D2D25CAC6CE5B576C4509E5 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			name = "Embed Frameworks";
+			files = (
+				1705898B8521218701FDAD00,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8136AB6735D9C3FA3AC9ED6B = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json;
+			path = "Ressources/formation-ai-delivery-lead.json";
+			sourceTree = "<group>";
+		};
+		9D2F6BA1C4E35A7F9B12D3E4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = Ressources/Langues;
+			sourceTree = "<group>";
+		};
+		D8F7D216215B9DFF16E8DD2F = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.icns;
+			path = Ressources/AppIcon.icns;
+			sourceTree = "<group>";
+		};
+		F9404B2FA701A4D1A233C2B2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.pdf;
+			path = "Docs/Guide utilisateur.pdf";
+			sourceTree = "<group>";
+		};
+		87FAE9BE4360179CD420B1F0 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "LearningTrack AI.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		96A86AF2F96D0E02C3C8B455 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = Coeur.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E42D2FFB9097703605C32E83 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = CoeurTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A8BDAC1A55547C0E3E984C32 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sources/Coeur;
+			sourceTree = "<group>";
+		};
+		107135D82C0898ACC5295C33 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		8E180C87CB57F7E37A13C4FE = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests/CoeurTests;
+			sourceTree = "<group>";
+		};
+		B90A64580AB4862D303597E6 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E321C16D6859731EEC68B97D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		28A52CB469744F132CD4B49D = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E189101BACEA949A8B81745,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		36DD8FEC2A722EA27EAAF5D5 = {
+			isa = PBXGroup;
+			children = (
+				8136AB6735D9C3FA3AC9ED6B,
+				D8F7D216215B9DFF16E8DD2F,
+				9D2F6BA1C4E35A7F9B12D3E4,
+				F9404B2FA701A4D1A233C2B2,
+			);
+			name = Ressources;
+			sourceTree = "<group>";
+		};
+		3936A56E033FE156B0D38F79 = {
+			isa = PBXGroup;
+			children = (
+				87FAE9BE4360179CD420B1F0,
+				96A86AF2F96D0E02C3C8B455,
+				E42D2FFB9097703605C32E83,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				107135D82C0898ACC5295C33,
+				A8BDAC1A55547C0E3E984C32,
+				8E180C87CB57F7E37A13C4FE,
+				36DD8FEC2A722EA27EAAF5D5,
+				3936A56E033FE156B0D38F79,
+			);
+			sourceTree = "<group>";
+		};
+		6A1E8069AC16A2A70C332F32 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CC8CC3FB893BB12B5EB167B7;
+			buildPhases = (
+				3ECF2642759A04BD3616642B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A8BDAC1A55547C0E3E984C32,
+			);
+			name = Coeur;
+			productName = Coeur;
+			productReference = 96A86AF2F96D0E02C3C8B455;
+			productType = "com.apple.product-type.framework";
+		};
+		299779D61F7384D22E5DC156 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F9E98B328044A9689E0D48E3;
+			buildPhases = (
+				CD0ACFE085EEB0F874391FB9,
+				B90A64580AB4862D303597E6,
+				D018268506E2868537A47862,
+				6D2D25CAC6CE5B576C4509E5,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5CA2AA845C8CD5ACE6B01684,
+			);
+			fileSystemSynchronizedGroups = (
+				107135D82C0898ACC5295C33,
+			);
+			name = "LearningTrack AI";
+			productName = "LearningTrack AI";
+			productReference = 87FAE9BE4360179CD420B1F0;
+			productType = "com.apple.product-type.application";
+		};
+		BF2112EEF599C95EF2041A81 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 603F22F02A73FBCF5354E21C;
+			buildPhases = (
+				8C9A70DC1E604715E475D874,
+				28A52CB469744F132CD4B49D,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3017D911EFCEB27D1DE6A92B,
+			);
+			fileSystemSynchronizedGroups = (
+				8E180C87CB57F7E37A13C4FE,
+			);
+			name = CoeurTests;
+			productName = CoeurTests;
+			productReference = E42D2FFB9097703605C32E83;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A4F88DBAEF9549DA27B4E42A = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 06CE65E09B09096A3D490925;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				en,
+				es,
+				ar,
+				Base,
+			);
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			productRefGroup = 3936A56E033FE156B0D38F79;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				299779D61F7384D22E5DC156,
+				6A1E8069AC16A2A70C332F32,
+				BF2112EEF599C95EF2041A81,
+			);
+		};
+		D018268506E2868537A47862 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B83206B2597B04F1B2F7716,
+				47D4A0BE5045AAE157F15F2D,
+				7C1E5A90B3D24F6E8A01C2D3,
+				DA458ED1ADC9E9283C591D47,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3ECF2642759A04BD3616642B = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD0ACFE085EEB0F874391FB9 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8C9A70DC1E604715E475D874 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5CA2AA845C8CD5ACE6B01684 = {
+			isa = PBXTargetDependency;
+			target = 6A1E8069AC16A2A70C332F32;
+			targetProxy = 53E59FFACE936EA788F7CF51;
+		};
+		3017D911EFCEB27D1DE6A92B = {
+			isa = PBXTargetDependency;
+			target = 6A1E8069AC16A2A70C332F32;
+			targetProxy = D45B8CE98DFA91F53BED90F7;
+		};
+		F7A05CCCA6FC7FCDE22B0386 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MARKETING_VERSION = 1.3.0;
+				CURRENT_PROJECT_VERSION = 4;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		43ADF472203157914B4DFC0E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MARKETING_VERSION = 1.3.0;
+				CURRENT_PROJECT_VERSION = 4;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		B8A5BA90892326D83201398A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = Coeur;
+				PRODUCT_BUNDLE_IDENTIFIER = local.learningtrack.coeur;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				SKIP_INSTALL = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+			};
+			name = Debug;
+		};
+		813A96516AF0B59D07229EEF = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = Coeur;
+				PRODUCT_BUNDLE_IDENTIFIER = local.learningtrack.coeur;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				SKIP_INSTALL = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+			};
+			name = Release;
+		};
+		4A700DBA2BEC4B0C8B3156CF = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "LearningTrack AI";
+				PRODUCT_MODULE_NAME = LearningTrackAI;
+				EXECUTABLE_NAME = LearningTrackAI;
+				PRODUCT_BUNDLE_IDENTIFIER = local.learningtrack.ai;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Ressources/Info-reseau.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "LearningTrack AI";
+				INFOPLIST_KEY_CFBundleIconFile = AppIcon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+			};
+			name = Debug;
+		};
+		718206ED4EB1D6E8278C4BAE = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "LearningTrack AI";
+				PRODUCT_MODULE_NAME = LearningTrackAI;
+				EXECUTABLE_NAME = LearningTrackAI;
+				PRODUCT_BUNDLE_IDENTIFIER = local.learningtrack.ai;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Ressources/Info-reseau.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "LearningTrack AI";
+				INFOPLIST_KEY_CFBundleIconFile = AppIcon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+			};
+			name = Release;
+		};
+		2FCC168042693433FFC0C697 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = CoeurTests;
+				PRODUCT_BUNDLE_IDENTIFIER = local.learningtrack.tests;
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../Frameworks",
+					"@executable_path/../Frameworks",
+				);
+			};
+			name = Debug;
+		};
+		A03E3BCA245287C10A131354 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = CoeurTests;
+				PRODUCT_BUNDLE_IDENTIFIER = local.learningtrack.tests;
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../Frameworks",
+					"@executable_path/../Frameworks",
+				);
+			};
+			name = Release;
+		};
+		06CE65E09B09096A3D490925 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F7A05CCCA6FC7FCDE22B0386,
+				43ADF472203157914B4DFC0E,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CC8CC3FB893BB12B5EB167B7 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B8A5BA90892326D83201398A,
+				813A96516AF0B59D07229EEF,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F9E98B328044A9689E0D48E3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A700DBA2BEC4B0C8B3156CF,
+				718206ED4EB1D6E8278C4BAE,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		603F22F02A73FBCF5354E21C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2FCC168042693433FFC0C697,
+				A03E3BCA245287C10A131354,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = A4F88DBAEF9549DA27B4E42A;
+}
