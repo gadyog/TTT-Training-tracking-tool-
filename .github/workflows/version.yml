@@ -18,7 +18,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check the version number
         run: |
@@ -58,7 +58,7 @@ jobs:
       - name: Build with the Xcode project
         run: xcodebuild -project LearningTrackAI.xcodeproj -scheme "LearningTrack AI" -configuration Release -derivedDataPath "$RUNNER_TEMP/xcode" CODE_SIGN_IDENTITY=- build -quiet
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: installer
           path: |
@@ -74,7 +74,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: installer
       - name: Publish
