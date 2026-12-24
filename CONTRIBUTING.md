@@ -37,7 +37,7 @@ Please open an issue before starting a large change. Contributions are published
 ### Publish a version
 
 1. Update `VERSION` in `construire.sh`, the version in the Xcode project, and `CHANGELOG.md` in both languages.
-2. Push a tag such as `v1.3.1`. GitHub builds the app, tests it, installs it from the `.dmg`, checks it, then publishes the version. If any step fails, nothing is published.
+2. Merge into `main`. If this version number is not published yet, GitHub builds the app, tests it, installs it from the `.dmg`, checks it, then publishes the version. If any step fails, nothing is published.
 
 ## Français
 
@@ -76,4 +76,4 @@ Ouvrez une issue avant de commencer un gros changement. Les contributions sont p
 ### Publier une version
 
 1. Mettez à jour `VERSION` dans `construire.sh`, la version du projet Xcode et `CHANGELOG.md` dans les deux langues.
-2. Envoyez un tag comme `v1.3.1`. GitHub compile l'application, la teste, l'installe depuis le `.dmg`, la contrôle, puis publie la version. Si une étape échoue, rien n'est publié.
+2. Fusionnez dans `main`. Si ce numéro de version n'est pas encore publié, GitHub compile l'application, la teste, l'installe depuis le `.dmg`, la contrôle, puis publie la version. Si une étape échoue, rien n'est publié.

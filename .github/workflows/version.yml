@@ -1,15 +1,17 @@
-# Each push is built and tested. A tag such as v1.3.0 also publishes the version.
-# Chaque envoi est compilé et testé. Un tag comme v1.3.0 publie aussi la version.
+# Each push is built and tested. On main, a version number that has no release yet is also published.
+# Chaque envoi est compilé et testé. Sur main, un numéro de version pas encore publié l'est aussi.
 name: Build and release
 
 on:
   push:
     branches: ["**"]
-    tags: ["v*"]
   pull_request:
 
 permissions:
   contents: read
+
+# Two pushes on the same branch never publish at the same time.
+concurrency: version-${{ github.ref }}
 
 jobs:
   build:
@@ -22,10 +24,9 @@ jobs:
         run: |
           VERSION=$(sed -n 's/^VERSION=//p' construire.sh)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "$VERSION" > version.txt
           python3 Outils/notes.py "$VERSION" > notes.md
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
-            echo "Tag $GITHUB_REF_NAME, construire.sh $VERSION"; exit 1
-          fi
+          grep -q "MARKETING_VERSION = $VERSION;" LearningTrackAI.xcodeproj/project.pbxproj
 
       - name: Check the language files
         run: |
@@ -63,10 +64,11 @@ jobs:
           path: |
             sortie
             notes.md
+            version.txt
           if-no-files-found: error
 
   release:
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -80,5 +82,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          VERSION=$(cat version.txt)
+          if gh release list --limit 200 --json tagName --jq '.[].tagName' | grep -qx "v$VERSION"; then
+            echo "v$VERSION is already published. Nothing to do."; exit 0
+          fi
           (cd sortie && sha256sum *.dmg | tee SHA256.txt)
-          gh release create "$GITHUB_REF_NAME" sortie/*.dmg sortie/SHA256.txt --verify-tag --title "LearningTrack AI ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release create "v$VERSION" sortie/*.dmg sortie/SHA256.txt --target "$GITHUB_SHA" --title "LearningTrack AI $VERSION" --notes-file notes.md
