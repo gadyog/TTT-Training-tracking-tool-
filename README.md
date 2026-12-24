@@ -5,6 +5,8 @@
 <p align="center"><b>LearningTrack AI</b>, a native macOS app to organise your training courses and track the time spent on every chapter.<br>
 Offline · No account · No telemetry · AI optional</p>
 
+<p align="center"><a href="../../releases"><img src="https://img.shields.io/github/v/release/gadyog/TTT-Training-tracking-tool-?label=version" alt="Latest version"></a> <a href="../../actions/workflows/version.yml"><img src="https://github.com/gadyog/TTT-Training-tracking-tool-/actions/workflows/version.yml/badge.svg?branch=main" alt="Build status"></a> <img src="https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-0e7f82" alt="macOS 14 or later, Apple Silicon"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-0e7f82" alt="MIT licence"></a></p>
+
 <p align="center"><a href="#english">English</a> · <a href="#français">Français</a></p>
 
 ![Dashboard, sample data](captures/en/tableau-clair.png)
@@ -60,7 +62,7 @@ All screenshots use sample data.
 
 **Requirements:** macOS 14 or later, Apple Silicon Mac (M1 or later).
 
-1. Download the `.dmg` from [Releases](../../releases). If none is published yet, [build the app](#build).
+1. Download the `.dmg` from [Releases](../../releases).
 2. Open it and drag **LearningTrack AI** onto **Applications**.
 3. The app is not notarised by Apple, so macOS blocks it the first time. Go to **System Settings > Privacy & Security** and click **Open Anyway**.
 
@@ -74,7 +76,6 @@ To change the language: **Settings > General > Language**. The first launch foll
 - The user guide built into the app is in French. The English version is [here](Docs/en/USER-GUIDE.md).
 - The English, Spanish and Arabic texts have not been reviewed by native speakers. Corrections are welcome.
 - Online AI providers were tested with a simulated server, not with real paid keys.
-- The Xcode project is provided, but the app has only been built with the command line tools so far.
 
 ## Build
 
@@ -120,7 +121,7 @@ The code, its comments and its file names are in French.
 
 ## Licence
 
-No licence has been chosen yet. Until then, the code is visible but all rights are reserved.
+[MIT](LICENSE): free to use, modify and share, as long as the copyright notice is kept. The software comes without warranty.
 
 ---
 
@@ -171,7 +172,7 @@ Toutes les captures montrent des données fictives.
 
 **Il faut :** macOS 14 ou plus récent, un Mac Apple Silicon (M1 ou plus récent).
 
-1. Téléchargez le `.dmg` depuis [Releases](../../releases). Si aucune version n'est encore publiée, [compilez l'application](#compiler).
+1. Téléchargez le `.dmg` depuis [Releases](../../releases).
 2. Ouvrez-le et glissez **LearningTrack AI** sur **Applications**.
 3. L'application n'est pas notariée par Apple : macOS la bloque la première fois. Ouvrez **Réglages Système > Confidentialité et sécurité**, puis cliquez sur **Ouvrir quand même**.
 
@@ -185,7 +186,6 @@ Pour changer de langue : **Paramètres > Général > Langue**. Le premier lancem
 - Le guide intégré à l'application est en français. La version anglaise est [ici](Docs/en/USER-GUIDE.md).
 - Les textes anglais, espagnols et arabes n'ont pas été relus par des locuteurs natifs. Les corrections sont bienvenues.
 - Les IA en ligne ont été testées avec un serveur simulé, pas avec de vraies clés payantes.
-- Le projet Xcode est fourni, mais l'application n'a été compilée qu'avec les outils en ligne de commande.
 
 ## Compiler
 
@@ -227,4 +227,4 @@ Le tableau des documents, en anglais et en français, est [plus haut](#documenta
 
 ## Licence
 
-Aucune licence n'est encore choisie. D'ici là, le code est visible mais tous les droits sont réservés.
+[MIT](LICENSE) : vous pouvez utiliser, modifier et partager le projet, à condition de garder la mention d'auteur. Le logiciel est fourni sans garantie.

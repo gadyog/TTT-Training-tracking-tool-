@@ -32,7 +32,12 @@ python3 Outils/langues.py manque es  # lists the texts still to translate
 - Test with `--donnees <temporary folder>`, never with your own data.
 - Two rules always hold: nothing is changed without the user's approval, and no import may lose tracking data.
 
-There is no licence yet, so please open an issue before starting a large change.
+Please open an issue before starting a large change. Contributions are published under the project's [MIT licence](LICENSE).
+
+### Publish a version
+
+1. Update `VERSION` in `construire.sh`, the version in the Xcode project, and `CHANGELOG.md` in both languages.
+2. Push a tag such as `v1.3.1`. GitHub builds the app, tests it, installs it from the `.dmg`, checks it, then publishes the version. If any step fails, nothing is published.
 
 ## Français
 
@@ -66,4 +71,9 @@ python3 Outils/langues.py manque es  # liste les textes à traduire
 - Essayez avec `--donnees <dossier temporaire>`, jamais avec vos propres données.
 - Deux règles ne changent pas : rien n'est modifié sans l'accord de l'utilisateur, et aucun import ne doit perdre de données de suivi.
 
-Il n'y a pas encore de licence : ouvrez une issue avant de commencer un gros changement.
+Ouvrez une issue avant de commencer un gros changement. Les contributions sont publiées sous la [licence MIT](LICENSE) du projet.
+
+### Publier une version
+
+1. Mettez à jour `VERSION` dans `construire.sh`, la version du projet Xcode et `CHANGELOG.md` dans les deux langues.
+2. Envoyez un tag comme `v1.3.1`. GitHub compile l'application, la teste, l'installe depuis le `.dmg`, la contrôle, puis publie la version. Si une étape échoue, rien n'est publié.
