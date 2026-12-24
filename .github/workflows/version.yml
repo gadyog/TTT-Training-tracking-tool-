@@ -1,0 +1,84 @@
+# Each push is built and tested. A tag such as v1.3.0 also publishes the version.
+# Chaque envoi est compilé et testé. Un tag comme v1.3.0 publie aussi la version.
+name: Build and release
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version number
+        run: |
+          VERSION=$(sed -n 's/^VERSION=//p' construire.sh)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          python3 Outils/notes.py "$VERSION" > notes.md
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "Tag $GITHUB_REF_NAME, construire.sh $VERSION"; exit 1
+          fi
+
+      - name: Check the language files
+        run: |
+          python3 Outils/langues.py
+          git diff --exit-code Ressources/Langues
+
+      - name: Core tests
+        run: swift test
+
+      - name: Build the installer
+        run: |
+          export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+          ./construire.sh
+          mkdir -p sortie
+          cp "${TMPDIR:-/tmp}/learningtrack-construction/LearningTrack-AI-$VERSION.dmg" sortie/
+
+      - name: Install from the .dmg, then check the app
+        run: |
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/volume "sortie/LearningTrack-AI-$VERSION.dmg"
+          cp -R "/tmp/volume/LearningTrack AI.app" /Applications/
+          hdiutil detach /tmp/volume
+          codesign --verify --strict "/Applications/LearningTrack AI.app"
+          APP="/Applications/LearningTrack AI.app/Contents/MacOS/LearningTrackAI"
+          python3 Outils/faux_serveur.py 18765 & SERVEUR=$!
+          "$APP" --langue fr --verifier Tests/Essais --donnees "$RUNNER_TEMP/fr" --motdepasse secret --serveur http://127.0.0.1:18765
+          kill $SERVEUR
+          "$APP" --langue ar --verifier Tests/Essais --donnees "$RUNNER_TEMP/ar" --motdepasse secret
+
+      - name: Build with the Xcode project
+        run: xcodebuild -project LearningTrackAI.xcodeproj -scheme "LearningTrack AI" -configuration Release -derivedDataPath "$RUNNER_TEMP/xcode" CODE_SIGN_IDENTITY=- build -quiet
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: |
+            sortie
+            notes.md
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd sortie && sha256sum *.dmg | tee SHA256.txt)
+          gh release create "$GITHUB_REF_NAME" sortie/*.dmg sortie/SHA256.txt --verify-tag --title "LearningTrack AI ${GITHUB_REF_NAME#v}" --notes-file notes.md
