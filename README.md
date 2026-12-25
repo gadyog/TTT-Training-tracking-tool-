@@ -32,6 +32,7 @@ flowchart LR
 |---|---|
 | Course structure | Modules, chapters, sub-chapters, lessons, exercises, projects, at any depth |
 | Time tracking | Timer or manual entry, several sessions a day, totals from exercise to course |
+| Course reader | Pages of your PDFs next to the outline, notes and timer, reopened where you stopped |
 | Planning | Calendar and Gantt chart with drag and drop, planned against actual, reminders |
 | PDF import | 8-step assistant for one or more PDFs, optional merge, change report to approve |
 | Other imports | Word, Excel, Markdown, pasted text, JSON |
@@ -144,6 +145,7 @@ flowchart LR
 |---|---|
 | Structure d'une formation | Modules, chapitres, sous-chapitres, leçons, exercices, projets, sans limite de profondeur |
 | Suivi du temps | Chronomètre ou saisie, plusieurs sessions par jour, totaux de l'exercice à la formation |
+| Lecture du cours | Pages de vos PDF à côté du sommaire, des notes et du chronomètre, rouvertes où vous vous étiez arrêté |
 | Planification | Calendrier et Gantt à la souris, prévu et réel, rappels |
 | Import de PDF | Assistant en 8 étapes pour un ou plusieurs PDF, fusion facultative, rapport de modifications à valider |
 | Autres imports | Word, Excel, Markdown, texte collé, JSON |

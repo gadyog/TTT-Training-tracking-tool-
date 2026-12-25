@@ -2,6 +2,12 @@
 
 ## English
 
+### 1.4.0 (2026-12-25)
+
+- **Follow the course**, a new screen: the pages of your PDFs next to the outline, with the timer, notes and progress. It reopens at the page where you stopped.
+- Each part of a course knows its pages. **Starts on this page** corrects them, or links a part created by hand.
+- The arrow keys turn the pages.
+
 ### 1.3.0 (2026-12-24)
 
 - Interface in English, French, Spanish and Arabic. Arabic is fully mirrored, including the Gantt chart and the Excel and PDF exports.
@@ -22,6 +28,12 @@
 - First versions: courses, sessions, timer, calendar, Gantt chart, tags, search, statistics, exports, backups. Not distributed here.
 
 ## Français
+
+### 1.4.0 (25/12/2026)
+
+- **Suivre la formation**, un nouvel écran : les pages de vos PDF à côté du sommaire, avec le chronomètre, les notes et l'avancement. Il se rouvre à la page où vous vous étiez arrêté.
+- Chaque partie d'une formation connaît ses pages. **Commence à cette page** les corrige, ou relie une partie créée à la main.
+- Les flèches du clavier tournent les pages.
 
 ### 1.3.0 (24/12/2026)
 

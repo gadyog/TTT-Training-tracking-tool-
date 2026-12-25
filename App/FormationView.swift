@@ -60,6 +60,7 @@ struct FormationView: View {
                 Menu {
                     ForEach(TypeElement.allCases) { t in Button(t.libelle) { ajouter(t, sous: parentPour(t)) } }
                 } label: { Label(L("commun.ajouter", "Ajouter"), systemImage: "plus") }.help(L("formation.ajouter_element", "Ajouter un élément"))
+                Button { modele.suivre(formation: id) } label: { Label(L("commun.suivre_cours", "Suivre le cours"), systemImage: "book") }.help(L("commun.suivre_cours", "Suivre le cours"))
                 Button { modele.demarrer(formation: id, element: choix) } label: { Label(L("commun.demarrer_chronometre", "Démarrer le chronomètre"), systemImage: "play.fill") }.help(L("formation.demarrer_chronometre_selection", "Démarrer le chronomètre sur la sélection")).disabled(!f.suivie)
                 Button { modele.nouvelleSession(formation: id, element: choix) } label: { Label(L("commun.ajouter_session", "Ajouter une session"), systemImage: "clock.badge.checkmark") }.help(L("commun.ajouter_session", "Ajouter une session")).disabled(!f.suivie)
                 Picker(L("commun.tag", "Tag"), selection: $tag) { Text(L("formation.tous_tags", "Tous les tags")).tag(UUID?.none); ForEach(b.tags) { Text("#" + $0.nom).tag(UUID?.some($0.id)) } }
@@ -122,6 +123,7 @@ struct FormationView: View {
     }
     @ViewBuilder private func menu(_ e: Element) -> some View {
         let freres = b.enfants(e.parentId ?? id), i = freres.firstIndex { $0.id == e.id } ?? 0
+        Button(L("commun.lire_partie", "Lire cette partie")) { modele.suivre(formation: id, element: e.id) }
         Button(L("commun.demarrer_chronometre", "Démarrer le chronomètre")) { modele.demarrer(formation: id, element: e.id) }
         Button(L("commun.ajouter_session_2", "Ajouter une session…")) { modele.nouvelleSession(formation: id, element: e.id) }
         Button(L("formation.planifier_session", "Planifier une session…")) { modele.nouvelleSession(formation: id, element: e.id, le: Date(), planifiee: true) }

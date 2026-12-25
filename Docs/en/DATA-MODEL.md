@@ -34,7 +34,7 @@ erDiagram
 | `conversations` | Chats | `formationId`, `elementId`, `majLe` updated on, `messages` |
 | `brouillons` | Interrupted imports and preparations, in JSON | |
 | `usages_ia` | One row per AI request: model, tokens, estimated cost, success | |
-| `etat` | Running timer, AI connections, default engine | |
+| `etat` | Running timer, last page read in each course (`lectures`), AI connections, default engine | |
 
 - Dates are in seconds since 1970, durations in seconds, progress from 0 to 1.
 - `type`: module, chapitre, sousChapitre, lecon, exercice, travauxPratiques, projet, evaluation (module, chapter, sub-chapter, lesson, exercise, practical work, project, assessment). A tree can have any depth.

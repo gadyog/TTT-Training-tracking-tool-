@@ -98,6 +98,15 @@ enum Verifications {
         voir("intégrité de la base", (try? app.lancer { try $0.controlerIntegrite() }) != nil)
         print("Apple : \(MoteurApple.empechement ?? "disponible")")
         langues()
+        // Lecture : les pages de chaque partie, la reprise, et le lien corrigé à la main.
+        let parties = app.biblio.passages(suivie), cours = app.biblio.documentsALire(suivie)
+        voir("lecture : chaque partie a ses pages", !parties.isEmpty && parties.allSatisfy { x in x.debut >= 1 && x.debut <= x.fin && x.fin <= (cours.first { $0.id == x.document }?.pages ?? 0) }, "\(parties.count) parties")
+        if let x = parties.last {
+            app.faire { try $0.retenir(PositionLecture(formationId: suivie, elementId: x.elementId, document: x.document, page: x.fin)) }
+            voir("lecture : reprise à la dernière page", app.lire { $0.lecture(suivie) }?.page == x.fin && app.lire { $0.derniereLecture() } == suivie)
+            app.faire { try $0.relier(x.elementId, a: Origine(document: x.document, page: x.fin)) }
+            voir("lecture : début corrigé à la main", app.biblio.passages(suivie).last?.debut == x.fin && app.erreur == nil, app.erreur ?? "")
+        }
         // Recommencer : le suivi repart de zéro, l'ancien reste relisible.
         let nb = app.biblio.descendants(suivie).count, temps = app.biblio.synthese(suivie).temps
         voir("recommencer : suivi à zéro, contenu intact", temps > 0 && app.recommencer(formation: suivie, .init()) && app.biblio.synthese(suivie).temps == 0 && app.biblio.descendants(suivie).count == nb && app.biblio.descendants(suivie).allSatisfy { $0.statut == .nonCommencee } && app.biblio.documents(de: suivie).count >= 1, app.erreur ?? Duree.texte(temps))

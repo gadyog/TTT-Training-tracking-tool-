@@ -111,7 +111,7 @@ erDiagram
 - `liens.cible` désigne une formation ou un élément.
 - `suivie` : 1 si la formation compte dans le suivi, 0 si elle est seulement dans la bibliothèque.
 - `composition` : présent pour un PDF fusionné ; liste des originaux et de leur nombre de pages.
-- La table `etat` garde le chronomètre en cours, les connexions d'IA et le moteur par défaut. **Les clés d'API n'y sont jamais** : elles sont dans le trousseau de macOS.
+- La table `etat` garde le chronomètre en cours, la dernière page lue de chaque formation (`lectures`), les connexions d'IA et le moteur par défaut. **Les clés d'API n'y sont jamais** : elles sont dans le trousseau de macOS.
 - Temps total, nombre de sessions, première et dernière dates, durée restante et progression d'un parent sont **calculés**, jamais stockés.
 
 ## Tables sans lien direct

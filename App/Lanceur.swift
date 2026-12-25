@@ -175,6 +175,8 @@ enum Captures {
             c.messages = [.init(role: .utilisateur, texte: "Qu'est-ce qu'une variable ?"), .init(role: .assistant, texte: "Une variable est une **étiquette** posée sur une valeur [S1].", citations: [Citation(repere: "S1", origine: Origine(document: d.id, page: 1), document: d.nom)], moteur: "Exemple")]
             m.faire { try $0.enregistrer(c) }; m.converser(formation: id); try? await Task.sleep(for: .seconds(1.5))
             photographier(NSApp.windows.first { $0.isVisible && $0.frame.width > 700 }, dossier.appendingPathComponent("conversation-exemple.png"))
+            m.activer(id, true); m.suivre(formation: id, element: m.biblio.passages(id).first { $0.debut > 1 }?.elementId); try? await Task.sleep(for: .seconds(2))
+            photographier(NSApp.windows.first { $0.isVisible && $0.frame.width > 700 }, dossier.appendingPathComponent("lecture.png"))
         }
         for (nom, v) in [("ia-reglages", AnyView(ReglagesIA().frame(width: 720, height: 720))), ("ia-profil", AnyView(EditeurProfil(profil: ProfilIA(fournisseur: .trouver("anthropic")), connu: false)))] {
             let f = NSWindow(contentViewController: NSHostingController(rootView: v.environmentObject(m).environmentObject(m.ia).dansLaLangue().tint(.accent)))

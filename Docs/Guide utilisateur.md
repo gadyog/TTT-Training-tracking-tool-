@@ -1,4 +1,4 @@
-# LearningTrack AI 1.3 : guide utilisateur
+# LearningTrack AI 1.4 : guide utilisateur
 
 ## L'essentiel en un schéma
 
@@ -141,6 +141,26 @@ Cliquez sur un élément pour ouvrir sa fiche.
 | Ressources | Tâches, liens, pièces jointes, références |
 
 Un clic droit sur une ligne permet d'ajouter, déplacer, planifier ou supprimer.
+
+## Lire le cours dans l'application
+
+![Le sommaire, la page du cours et les gestes de suivi (données fictives)](../captures/lecture.png)
+
+```mermaid
+flowchart LR
+  A["<b>Suivre la formation</b>"] --> B["Reprise à la<br/>dernière page"] --> C["Lire<br/>flèches du clavier"] --> D["<b>Prendre une note</b><br/>à côté de la page"] --> E["<b>Marquer comme terminé</b><br/>quand vous le décidez"]
+```
+
+Ouvrez cet écran depuis la barre latérale, avec **Suivre le cours** dans une formation, ou avec **Lire** dans la fiche d'un élément.
+
+| Vous voulez | Faites |
+|---|---|
+| Aller à une partie | Cliquez dessus dans le sommaire |
+| Plus de place pour lire | Masquez le sommaire, avec le bouton à gauche du titre |
+| Mesurer votre temps | **Démarrer le chronomètre** : il ne démarre jamais seul |
+| Finir une partie | **Marquer comme terminé** : arriver à la dernière page ne suffit pas |
+
+Une partie va de sa première page à celle qui précède la partie suivante. Si le début est faux, ou si vous avez créé la partie à la main : allez à la bonne page, puis cliquez sur **Commence à cette page**.
 
 ## Enregistrer son temps
 

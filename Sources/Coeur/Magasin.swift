@@ -413,6 +413,7 @@ public final class Magasin {
             f.debutPrevu = date(f.debutPrevu); f.finPrevue = date(f.finPrevue)
             try ecrire(f)
             if chrono?.formationId == id { try enregistrer(chrono: nil) }
+            try oublierLecture(id)
             try ecrire(EntreeHistorique(formationId: id, action: L("donnees.recommencee", "Formation recommencée"), resume: L("donnees.recommencee_resume", "Suivi remis à zéro : {0} sessions et {1} retirés. La structure et les documents n'ont pas changé.", faites.count, Duree.texte(temps))))
         }
     }
@@ -440,6 +441,9 @@ public final class Magasin {
     }
     private func ecrireSource(_ element: UUID, _ o: Origine, _ texte: String) throws {
         try base.executer("INSERT OR IGNORE INTO sources SELECT ?, id, ?, ? FROM documents WHERE id = ?", [.u(element), .entier(o.page), .t(texte), .u(o.document)])
+    }
+    func remplacerSources(_ element: UUID, par o: Origine, texte: String) throws {
+        try modifier { try base.executer("DELETE FROM sources WHERE elementId = ?", [.u(element)]); try ecrireSource(element, o, texte) }
     }
     private func rattacher(_ docs: [UUID], a formation: UUID) throws {
         let debut = biblio.rattachements[formation]?.count ?? 0

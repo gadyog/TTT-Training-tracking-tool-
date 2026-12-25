@@ -24,6 +24,7 @@ struct InspecteurElement: View {
                     ChampValide(titre: L("commun.titre", "Titre"), valeur: e.titre, lignes: 3, compact: true) { t in if !t.trimmingCharacters(in: .whitespaces).isEmpty { modele.modifier(id) { $0.titre = t } } }
                         .textFieldStyle(.plain).labelsHidden().font(.title3.weight(.semibold)).focused($titreActif)
                     Flux {
+                        Button { modele.suivre(formation: e.formationId, element: id) } label: { Label(L("fiche.lire", "Lire"), systemImage: "book") }.help(L("commun.lire_partie", "Lire cette partie"))
                         Button { modele.demarrer(formation: e.formationId, element: id) } label: { Label(L("fiche.demarrer", "Démarrer"), systemImage: "play.fill") }.disabled(modele.chrono?.elementId == id).help(L("commun.demarrer_chronometre", "Démarrer le chronomètre"))
                         Button { modele.nouvelleSession(formation: e.formationId, element: id) } label: { Label(L("commun.session", "Session"), systemImage: "plus") }.help(L("commun.ajouter_session", "Ajouter une session"))
                         Button { modele.changerStatut(id, e.statut == .terminee ? .enCours : .terminee) } label: { Label(e.statut == .terminee ? L("commun.rouvrir", "Rouvrir") : L("fiche.terminer", "Terminer"), systemImage: e.statut == .terminee ? "arrow.uturn.backward" : "checkmark") }

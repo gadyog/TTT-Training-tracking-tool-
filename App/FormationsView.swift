@@ -88,6 +88,7 @@ struct MenuFormation: View {
     var formation: Formation
     var body: some View {
         Button(L("formations.ouvrir_nouvelle_fenetre", "Ouvrir dans une nouvelle fenêtre")) { ouvrir(id: "formation", value: formation.id) }
+        Button(L("commun.suivre_cours", "Suivre le cours")) { modele.suivre(formation: formation.id) }
         Button(L("commun.modifier", "Modifier…")) { modele.feuille = .formation(formation) }
         Button(L("formations.planifier", "Planifier…")) { modele.feuille = .planifier(formation.id) }
         Button(L("formations.recommencer", "Recommencer depuis le début…")) { modele.feuille = .recommencer(formation.id) }.disabled(!modele.aRecommencer(formation.id))

@@ -1,4 +1,4 @@
-# LearningTrack AI 1.3: user guide
+# LearningTrack AI 1.4: user guide
 
 [Version française](../Guide%20utilisateur.md)
 
@@ -145,6 +145,26 @@ Click an item to open its details.
 | Resources | Tasks, links, attachments, references |
 
 Right-click a row to add, move, plan or delete.
+
+## Read the course in the app
+
+![The outline, the page of the course and the tracking buttons (sample data)](../../captures/en/lecture.png)
+
+```mermaid
+flowchart LR
+  A["<b>Follow the course</b>"] --> B["Reopens at the<br/>last page"] --> C["Read<br/>arrow keys"] --> D["<b>Take a note</b><br/>next to the page"] --> E["<b>Mark as completed</b><br/>when you decide"]
+```
+
+Open this screen from the sidebar, with **Follow the course** in a course, or with **Read** in the details of an item.
+
+| You want to | Do this |
+|---|---|
+| Go to a part | Click it in the outline |
+| More room to read | Hide the outline, with the button to the left of the title |
+| Measure your time | **Start the timer**: it never starts by itself |
+| Finish a part | **Mark as completed**: reaching the last page is not enough |
+
+A part goes from its first page to the one before the next part. If the start is wrong, or if you created the part by hand: go to the right page, then click **Starts on this page**.
 
 ## Record your time
 

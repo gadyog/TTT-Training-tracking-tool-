@@ -1,7 +1,7 @@
 import SwiftUI
 import Coeur
 
-enum Lieu: Hashable { case tableau, recherche, statistiques, parametres, formations, bibliotheque, conversation, calendrier, gantt, sessions, tags, formation(UUID) }
+enum Lieu: Hashable { case tableau, recherche, statistiques, parametres, formations, lecture, bibliotheque, conversation, calendrier, gantt, sessions, tags, formation(UUID) }
 
 enum Feuille: Identifiable {
     case formation(Formation?), importer, session(Session, nouvelle: Bool), planifier(UUID), recommencer(UUID), propositions(UUID), assistant(BrouillonImport)
@@ -37,6 +37,10 @@ final class AppModel: ObservableObject {
     @Published var sujet: (formation: UUID, element: UUID?)?
     /// Formation à montrer en ouvrant la bibliothèque.
     @Published var ficheCible: UUID?
+    /// Formation ouverte dans « Suivre la formation » ; à défaut, la dernière lue.
+    @Published var formationLue: UUID?
+    /// Partie à montrer en ouvrant cet écran.
+    @Published var partieCible: UUID?
     private var magasin: Magasin?
     private var battement: Timer?
     private var notifications: Task<Void, Never>?
@@ -149,6 +153,7 @@ final class AppModel: ObservableObject {
     /// Ouvre l'assistant en 8 étapes, avec le moteur choisi par défaut.
     func importerPDF(pour formation: UUID? = nil) { var b = BrouillonImport(formationCible: formation); b.moteur = ia.defaut; feuille = .assistant(b) }
     func converser(formation: UUID, element: UUID? = nil) { sujet = (formation, element); lieu = .conversation }
+    func suivre(formation: UUID, element: UUID? = nil) { formationLue = formation; partieCible = element; lieu = .lecture }
     func activer(_ id: UUID, _ oui: Bool) {
         if !oui, chrono?.formationId == id { arreterChrono(ouvrir: false) }
         faire { try $0.activer(id, oui) }
