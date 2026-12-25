@@ -44,23 +44,26 @@ private struct CoursView: View {
 
     var body: some View {
         let parties = b.passages(formation.id), e = choix.flatMap { b.elements[$0] }, partie = parties.first { $0.elementId == choix }
-        VStack(spacing: 0) {
-            HStack(spacing: 12) {
-                Button { sommaire.toggle() } label: { Label(sommaire ? L("lecture.masquer_sommaire", "Masquer le sommaire") : L("lecture.afficher_sommaire", "Afficher le sommaire"), systemImage: "list.bullet.indent") }.labelStyle(.iconOnly).help(sommaire ? L("lecture.masquer_sommaire", "Masquer le sommaire") : L("lecture.afficher_sommaire", "Afficher le sommaire"))
-                Text(formation.titre).fontWeight(.medium).lineLimit(1)
-                Barre(valeur: b.synthese(formation.id).progression); Text(pourcent(b.synthese(formation.id).progression)).monospacedDigit()
-            }.padding(.horizontal, 16).padding(.vertical, 10)
-            Divider()
-            HStack(spacing: 0) {
-                if sommaire { plan(parties).frame(width: 270); Divider() }
-                VStack(spacing: 0) {
-                    entete(e, partie); Divider()
-                    if let lieu, let d = b.document(lieu.document) { page(d, lieu, e, partie, parties) }
-                    else if docs.isEmpty {
-                        ContentUnavailableView { Label(L("lecture.sans_cours", "Cette formation n'a pas encore de document"), systemImage: "doc.badge.plus") } description: { Text(L("lecture.sans_cours_detail", "Ajoutez son PDF pour le lire ici.")) } actions: { Button(L("formations.ajouter_documents_pdf", "Ajouter des documents (PDF)…")) { modele.importerPDF(pour: formation.id) } }
-                    } else { Spacer() }
-                }.frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
+        // La largeur vient de la fenêtre, et non des boutons : sinon une fenêtre étroite couperait les bords.
+        GeometryReader { g in
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    Button { sommaire.toggle() } label: { Label(sommaire ? L("lecture.masquer_sommaire", "Masquer le sommaire") : L("lecture.afficher_sommaire", "Afficher le sommaire"), systemImage: "list.bullet.indent") }.labelStyle(.iconOnly).help(sommaire ? L("lecture.masquer_sommaire", "Masquer le sommaire") : L("lecture.afficher_sommaire", "Afficher le sommaire"))
+                    Text(formation.titre).fontWeight(.medium).lineLimit(1)
+                    Barre(valeur: b.synthese(formation.id).progression); Text(pourcent(b.synthese(formation.id).progression)).monospacedDigit()
+                }.padding(.horizontal, 16).padding(.vertical, 10)
+                Divider()
+                HStack(spacing: 0) {
+                    if sommaire { plan(parties).frame(width: 240); Divider() }
+                    VStack(spacing: 0) {
+                        entete(e, partie); Divider()
+                        if let lieu, let d = b.document(lieu.document) { page(d, lieu, e, partie, parties) }
+                        else if docs.isEmpty {
+                            ContentUnavailableView { Label(L("lecture.sans_cours", "Cette formation n'a pas encore de document"), systemImage: "doc.badge.plus") } description: { Text(L("lecture.sans_cours_detail", "Ajoutez son PDF pour le lire ici.")) } actions: { Button(L("formations.ajouter_documents_pdf", "Ajouter des documents (PDF)…")) { modele.importerPDF(pour: formation.id) } }
+                        } else { Spacer() }
+                    }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            }.frame(width: g.size.width, height: g.size.height)
         }
         .navigationTitle(L("commun.suivre_formation", "Suivre la formation"))
         .inspector(isPresented: $notes) {
@@ -96,29 +99,40 @@ private struct CoursView: View {
     }
 
     private func entete(_ e: Element?, _ partie: PagesElement?) -> some View {
-        HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(e?.libelleComplet ?? formation.titre).font(.headline).lineLimit(1).help(e?.libelleComplet ?? formation.titre)
+                Spacer(minLength: 8)
                 if let e {
                     HStack(spacing: 10) {
                         Text(e.statut.libelle).foregroundStyle(e.statut.couleur)
-                        if let partie { Text(L("lecture.pages_0_1", "pages {0} à {1}", partie.debut, partie.fin)) }
+                        if let partie { Text(partie.debut == partie.fin ? L("lecture.page_0", "page {0}", partie.debut) : L("lecture.pages_0_1", "pages {0} à {1}", partie.debut, partie.fin)) }
                         if b.synthese(e.id).temps > 0 { Text(Duree.texte(b.synthese(e.id).temps)) }
-                    }.font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }.font(.caption).foregroundStyle(.secondary).fixedSize()
                 }
             }
-            Spacer(minLength: 8)
+            // Dans une fenêtre étroite, le chronomètre et la note se réduisent à leur icône.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { chronoEtNote(e).labelStyle(.titleAndIcon); terminer(e) }
+                HStack(spacing: 8) { chronoEtNote(e).labelStyle(.iconOnly); terminer(e) }
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 14).padding(.vertical, 8)
+    }
+    @ViewBuilder private func chronoEtNote(_ e: Element?) -> some View {
+        Group {
+            if let e, modele.chrono?.elementId == e.id { Label(L("lecture.chrono_lance", "Chronomètre lancé"), systemImage: "timer").foregroundStyle(Color.accent).help(L("lecture.chrono_lance", "Chronomètre lancé")) }
+            else if formation.suivie { Button { modele.demarrer(formation: formation.id, element: choix) } label: { Label(L("commun.demarrer_chronometre", "Démarrer le chronomètre"), systemImage: "play.fill") }.help(L("commun.demarrer_chronometre", "Démarrer le chronomètre")) }
+            else { Button(L("commun.activer_suivi", "Activer le suivi")) { modele.activer(formation.id, true) } }
+            Button { notes.toggle() } label: { Label(L("lecture.prendre_note", "Prendre une note"), systemImage: "square.and.pencil") }.help(L("lecture.prendre_note", "Prendre une note")).disabled(e == nil && !notes)
+        }.lineLimit(1).fixedSize()
+    }
+    @ViewBuilder private func terminer(_ e: Element?) -> some View {
+        if let e {
             Group {
-                if let e, modele.chrono?.elementId == e.id { Label(L("lecture.chrono_lance", "Chronomètre lancé"), systemImage: "timer").foregroundStyle(Color.accent).lineLimit(1) }
-                else if formation.suivie { Button { modele.demarrer(formation: formation.id, element: choix) } label: { Label(L("commun.demarrer_chronometre", "Démarrer le chronomètre"), systemImage: "play.fill") } }
-                else { Button(L("commun.activer_suivi", "Activer le suivi")) { modele.activer(formation.id, true) } }
-                Button { notes.toggle() } label: { Label(L("lecture.prendre_note", "Prendre une note"), systemImage: "square.and.pencil") }.disabled(e == nil && !notes)
-                if let e {
-                    if e.statut == .terminee { Button(L("commun.rouvrir", "Rouvrir")) { modele.changerStatut(e.id, .enCours) } }
-                    else { Button { modele.terminer(e.id) } label: { Label(L("formation.marquer_comme_termine", "Marquer comme terminé"), systemImage: "checkmark") }.buttonStyle(.borderedProminent) }
-                }
-            }.fixedSize()
-        }.padding(.horizontal, 14).padding(.vertical, 8)
+                if e.statut == .terminee { Button(L("commun.rouvrir", "Rouvrir")) { modele.changerStatut(e.id, .enCours) } }
+                else { Button { modele.terminer(e.id) } label: { Label(L("formation.marquer_comme_termine", "Marquer comme terminé"), systemImage: "checkmark") }.buttonStyle(.borderedProminent) }
+            }.lineLimit(1).fixedSize()
+        }
     }
 
     @ViewBuilder private func page(_ d: DocumentSource, _ l: Origine, _ e: Element?, _ partie: PagesElement?, _ parties: [PagesElement]) -> some View {
@@ -136,20 +150,27 @@ private struct CoursView: View {
             }.padding(.horizontal, 14).padding(.vertical, 8).background(Color.accent.opacity(0.12))
         }
         Divider()
-        HStack(spacing: 8) {
-            Button { aller(l.page - 1, d) } label: { Image(systemName: "chevron.backward") }.disabled(l.page <= 1).help(L("lecture.page_precedente", "Page précédente")).accessibilityLabel(L("lecture.page_precedente", "Page précédente"))
-            ChampPage(page: l.page, pages: d.pages) { aller($0, d) }
-            Button { aller(l.page + 1, d) } label: { Image(systemName: "chevron.forward") }.disabled(l.page >= d.pages).help(L("lecture.page_suivante", "Page suivante")).accessibilityLabel(L("lecture.page_suivante", "Page suivante"))
-            if docs.count > 1 {
-                Picker(L("commun.document", "Document"), selection: Binding(get: { d.id }, set: { lieu = Origine(document: $0, page: 1) })) { ForEach(docs) { Text($0.nom).tag($0.id) } }.labelsHidden().frame(maxWidth: 220)
-            } else { Text(d.nom).foregroundStyle(.secondary).lineLimit(1) }
-            Spacer()
-            if let e, !(ici && partie?.debut == l.page) {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { feuilleter(d, l); Spacer(minLength: 8); changerDePartie(l, e, partie, parties) }
+            VStack(spacing: 8) { HStack(spacing: 8) { feuilleter(d, l); Spacer(minLength: 0) }; HStack(spacing: 8) { Spacer(minLength: 0); changerDePartie(l, e, partie, parties) } }
+        }.padding(.horizontal, 14).padding(.vertical, 8)
+    }
+    @ViewBuilder private func feuilleter(_ d: DocumentSource, _ l: Origine) -> some View {
+        Button { aller(l.page - 1, d) } label: { Image(systemName: "chevron.backward") }.disabled(l.page <= 1).help(L("lecture.page_precedente", "Page précédente")).accessibilityLabel(L("lecture.page_precedente", "Page précédente"))
+        ChampPage(page: l.page, pages: d.pages) { aller($0, d) }
+        Button { aller(l.page + 1, d) } label: { Image(systemName: "chevron.forward") }.disabled(l.page >= d.pages).help(L("lecture.page_suivante", "Page suivante")).accessibilityLabel(L("lecture.page_suivante", "Page suivante"))
+        if docs.count > 1 {
+            Picker(L("commun.document", "Document"), selection: Binding(get: { d.id }, set: { lieu = Origine(document: $0, page: 1) })) { ForEach(docs) { Text($0.nom).tag($0.id) } }.labelsHidden().frame(width: 180)
+        } else { Text(d.nom).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle).frame(maxWidth: 180, alignment: .leading) }
+    }
+    @ViewBuilder private func changerDePartie(_ l: Origine, _ e: Element?, _ partie: PagesElement?, _ parties: [PagesElement]) -> some View {
+        Group {
+            if let e, !(partie?.document == l.document && partie?.debut == l.page) {
                 Button(L("lecture.commence_ici", "Commence à cette page")) { modele.faire { try $0.relier(e.id, a: l) } }.help(L("lecture.commence_ici_aide", "La page affichée devient la première page de cette partie."))
             }
             Button(L("lecture.partie_precedente", "Partie précédente")) { if let x = precedente(parties) { lire(x.elementId, parties) } }.disabled(precedente(parties) == nil)
-            Button(L("lecture.partie_suivante", "Partie suivante")) { if let suite { lire(suite.elementId, parties) } }.disabled(suite == nil)
-        }.lineLimit(1).padding(.horizontal, 14).padding(.vertical, 8)
+            Button(L("lecture.partie_suivante", "Partie suivante")) { if let x = suivante(parties) { lire(x.elementId, parties) } }.disabled(suivante(parties) == nil)
+        }.lineLimit(1).fixedSize()
     }
     private func avis(_ t: String) -> some View { Label(t, systemImage: "info.circle").font(.callout).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 14).padding(.vertical, 8).background(Color.accent.opacity(0.12)) }
 

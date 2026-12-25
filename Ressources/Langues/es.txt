@@ -1192,3 +1192,4 @@ lecture.commence_ici = Empieza en esta página
 lecture.commence_ici_aide = La página mostrada pasa a ser la primera de esta parte.
 lecture.partie_precedente = Parte anterior
 lecture.partie_suivante = Parte siguiente
+lecture.page_0 = página {0}
