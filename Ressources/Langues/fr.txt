@@ -896,6 +896,7 @@ lecture.detail = Détail de la formation
 lecture.fin_partie = Vous êtes à la fin de cette partie.
 lecture.masquer_sommaire = Masquer le sommaire
 lecture.page = Page
+lecture.page_0 = page {0}
 lecture.page_precedente = Page précédente
 lecture.page_suivante = Page suivante
 lecture.pages_0_1 = pages {0} à {1}
