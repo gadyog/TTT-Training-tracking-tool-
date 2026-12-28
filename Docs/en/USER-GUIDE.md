@@ -169,6 +169,8 @@ Open this screen from the sidebar, with **Follow the course** in a course, or wi
 
 A mark changes neither the status nor the progress: a part marked as not applicable still counts in the percentage. A right click on a line of the outline also sets a mark.
 
+![The "Your marks" window (sample data)](../../captures/en/marques.png)
+
 A part goes from its first page to the one before the next part. If the start is wrong, or if you created the part by hand: go to the right page, then click **Starts on this page**.
 
 ## Record your time

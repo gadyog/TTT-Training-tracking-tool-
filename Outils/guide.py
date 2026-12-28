@@ -52,5 +52,5 @@ while i < len(src):
         i -= 1; r.append(f"<{b}>" + "".join(t) + f"</{b}>")
     elif l.strip(): r.append(f"<p>{ligne(l)}</p>")
     i += 1
-(R / "Docs/guide.html").write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>LearningTrack AI 1.3 : guide utilisateur</title><style>{CSS}</style></head><body>\n' + "\n".join(r) + "\n</body></html>\n")
+(R / "Docs/guide.html").write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>LearningTrack AI 1.5 : guide utilisateur</title><style>{CSS}</style></head><body>\n' + "\n".join(r) + "\n</body></html>\n")
 print("Docs/guide.html")
