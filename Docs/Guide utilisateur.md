@@ -1,4 +1,4 @@
-# LearningTrack AI 1.4 : guide utilisateur
+# LearningTrack AI 1.5 : guide utilisateur
 
 ## L'essentiel en un schéma
 

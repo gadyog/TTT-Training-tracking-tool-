@@ -1,4 +1,4 @@
-# LearningTrack AI 1.4: user guide
+# LearningTrack AI 1.5: user guide
 
 [Version française](../Guide%20utilisateur.md)
 
