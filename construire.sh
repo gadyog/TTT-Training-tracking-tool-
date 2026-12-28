@@ -2,7 +2,7 @@
 # Compile LearningTrack AI et crée l'installateur .dmg. Outils Apple en ligne de commande requis.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=1.4.0
+VERSION=1.5.0
 TRAVAIL="${TMPDIR:-/tmp}/learningtrack-construction"      # hors d'OneDrive, qui gêne la signature
 APP="$TRAVAIL/LearningTrack AI.app"
 # Le SDK 27 fait de @State une macro dont le module manque aux outils en ligne de commande.

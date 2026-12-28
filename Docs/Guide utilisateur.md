@@ -158,7 +158,12 @@ Ouvrez cet écran depuis la barre latérale, avec **Suivre le cours** dans une f
 | Aller à une partie | Cliquez dessus dans le sommaire |
 | Plus de place pour lire | Masquez le sommaire, avec le bouton à gauche du titre |
 | Mesurer votre temps | **Démarrer le chronomètre** : il ne démarre jamais seul |
+| Marquer une partie | Cliquez sur **Important**, **Non applicable actuellement** ou une de vos marques. Un autre clic la retire |
+| Retrouver les parties marquées | Choisissez une marque en haut du sommaire |
+| Créer vos marques | Le bouton de réglage à droite des marques : un nom, un symbole et une couleur |
 | Finir une partie | **Marquer comme terminé** : arriver à la dernière page ne suffit pas |
+
+Une marque ne change ni le statut ni l'avancement : une partie marquée non applicable compte toujours dans le pourcentage. Un clic droit sur une ligne du sommaire pose aussi une marque.
 
 Une partie va de sa première page à celle qui précède la partie suivante. Si le début est faux, ou si vous avez créé la partie à la main : allez à la bonne page, puis cliquez sur **Commence à cette page**.
 

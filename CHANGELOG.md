@@ -2,6 +2,11 @@
 
 ## English
 
+### 1.5.0 (2026-12-28)
+
+- **Marks** in Follow the course: a yellow flag for an important part, a no-entry sign for one that does not apply for now, and up to 30 marks of your own, each with a name, a symbol and a color.
+- Marks are shown in the outline, which can also list only the parts that have a given mark. They change neither the status nor the progress.
+
 ### 1.4.0 (2026-12-25)
 
 - **Follow the course**, a new screen: the pages of your PDFs next to the outline, with the timer, notes and progress. It reopens at the page where you stopped.
@@ -28,6 +33,11 @@
 - First versions: courses, sessions, timer, calendar, Gantt chart, tags, search, statistics, exports, backups. Not distributed here.
 
 ## Français
+
+### 1.5.0 (28/12/2026)
+
+- **Marques** dans Suivre la formation : un drapeau jaune pour une partie importante, un sens interdit pour une partie non applicable actuellement, et jusqu'à 30 marques à vous, chacune avec un nom, un symbole et une couleur.
+- Les marques se voient dans le sommaire, qui peut aussi ne montrer que les parties portant une marque donnée. Elles ne changent ni le statut ni l'avancement.
 
 ### 1.4.0 (25/12/2026)
 

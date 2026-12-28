@@ -115,12 +115,20 @@ public final class Magasin {
         for l in try base.executer("SELECT * FROM sources ORDER BY rowid") {
             if let e = l["elementId"]?.uuid, let d = l["document"]?.uuid { b.sourcesPar[e, default: []].append(SourceElement(elementId: e, origine: Origine(document: d, page: l["page"]?.int ?? 1), texte: l["texte"]?.chaine ?? "")) }
         }
+        b.marquage = lireEtat(Marquage.cle, Marquage.self) ?? Marquage()
         b.recalculer()
         return b
     }
 
     /// Applique une modification : transaction, puis relecture. En cas d'erreur, rien ne change.
     private func modifier(_ bloc: () throws -> Void) throws { try base.transaction(bloc); try charger() }
+
+    /// Les marques des éléments disparus ne sont pas gardées.
+    func ecrire(_ m: Marquage) throws {
+        var m = m
+        m.posees = m.posees.filter { x in UUID(uuidString: x.key).map { biblio.elements[$0] != nil } == true }
+        try modifier { try ecrireEtat(Marquage.cle, m) }
+    }
 
     // MARK: Écriture brute
     private func ecrire(_ f: Formation) throws {
@@ -168,7 +176,7 @@ public final class Magasin {
         copie.id = UUID(); copie.titre = f.titre + L("donnees.copie", " (copie)"); copie.creeLe = Date(); copie.archivee = false
         copie.statut = .nonCommencee; copie.progression = 0
         copie.debutPrevu = nil; copie.finPrevue = nil; copie.debutReel = nil; copie.finReelle = nil
-        var ids = [id: copie.id]
+        var ids = [id: copie.id], marquage = biblio.marquage
         try modifier {
             try ecrire(copie); try ecrireTags(biblio.liens[id] ?? [], sur: copie.id)
             try rattacher(biblio.rattachements[id] ?? [], a: copie.id)
@@ -177,7 +185,9 @@ public final class Magasin {
                 n.ordre = e.ordre; n.dureeEstimee = e.dureeEstimee; n.numero = e.numero; ids[e.id] = n.id
                 try ecrire(n); try ecrireTags(biblio.liens[e.id] ?? [], sur: n.id)
                 for x in biblio.sources(de: e.id) { try ecrireSource(n.id, x.origine, x.texte) }
+                marquage.poser(marquage.sur(e.id), sur: n.id)
             }
+            try ecrireEtat(Marquage.cle, marquage)
         }
         return copie.id
     }
@@ -251,7 +261,9 @@ public final class Magasin {
         c.debutReel = [c.debutReel, s.debutReel].compactMap { $0 }.min()
         let tags = (biblio.liens[cible] ?? []).union(biblio.liens[source] ?? [])
         var ordre = (biblio.enfants(cible).map(\.ordre).max() ?? -1) + 1
+        var marquage = biblio.marquage; marquage.poser(marquage.sur(cible).union(marquage.sur(source)), sur: cible); marquage.poser([], sur: source)
         try modifier {
+            try ecrireEtat(Marquage.cle, marquage)
             try ecrire(c); try ecrireTags(tags, sur: cible)
             for x in biblio.sources(de: source) { try ecrireSource(cible, x.origine, x.texte) }
             for var x in biblio.sessionsDirectes(source) { x.elementId = cible; try ecrire(x) }

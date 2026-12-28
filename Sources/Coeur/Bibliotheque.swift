@@ -26,6 +26,7 @@ public struct Bibliotheque: Sendable {
     public internal(set) var documents: [DocumentSource] = []
     public internal(set) var rattachements: [UUID: [UUID]] = [:]
     var sourcesPar: [UUID: [SourceElement]] = [:]
+    var marquage = Marquage()
 
     private var enfantsPar: [UUID: [Element]] = [:]
     private var syntheses: [UUID: Synthese] = [:]

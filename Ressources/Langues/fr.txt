@@ -908,6 +908,33 @@ lecture.sans_cours = Cette formation n'a pas encore de document
 lecture.sans_cours_detail = Ajoutez son PDF pour le lire ici.
 lecture.sans_page = Cette partie n'est reliée à aucune page. Allez à sa première page, puis choisissez « Commence à cette page ».
 
+## marques
+marques.aide = Une marque se voit dans le sommaire. Elle ne change ni le statut ni l'avancement.
+marques.alerte = Attention
+marques.configurer = Configurer les marques…
+marques.de_base = Toujours disponible
+marques.drapeau = Drapeau
+marques.etoile = Étoile
+marques.existe = une autre marque porte déjà ce nom.
+marques.idee = Idée
+marques.important = Important
+marques.introuvable = marque introuvable.
+marques.nom = Nom de la marque
+marques.non_applicable = Non applicable actuellement
+marques.nouvelle = Nouvelle marque
+marques.parties_affichees = Parties affichées
+marques.question = Question
+marques.revoir = À revoir
+marques.sens_interdit = Sens interdit
+marques.signet = Marque-page
+marques.supprimer_detail = Elle sera retirée des parties qui la portent.
+marques.symbole = Symbole
+marques.titre = Vos marques
+marques.toutes_parties = Toutes les parties
+marques.trop = vous avez atteint 30 marques. Supprimez-en une avant d'en créer une autre.
+marques.trop_longue = le nom d'une marque a 40 caractères au plus.
+marques.vide = donnez un nom à la marque.
+
 ## menus
 menus.aucun_chronometre_cours = Aucun chronomètre en cours
 menus.aujourd_hui_0 = Aujourd'hui : {0}

@@ -32,14 +32,16 @@ private struct CoursView: View {
     @State private var lieu: Origine?
     @State private var replies: Set<UUID> = []
     @State private var pret = false
+    /// Marque cherchée dans le sommaire ; nil : toutes les parties.
+    @State private var cherchee: String?
     @State private var attente: Task<Void, Never>?
     @AppStorage("lectureSommaire") private var sommaire = true
     @AppStorage("lectureNotes") private var notes = false
 
     private var b: Bibliotheque { modele.biblio }
     private var docs: [DocumentSource] { b.documentsALire(formation.id) }
-    private func lignes(_ parent: UUID, _ k: Int = 0) -> [(element: Element, niveau: Int)] {
-        b.enfants(parent).flatMap { e in [(e, k)] + (replies.contains(e.id) ? [] : lignes(e.id, k + 1)) }
+    private func lignes(_ parent: UUID, _ k: Int = 0, gardes: Set<UUID>?) -> [(element: Element, niveau: Int)] {
+        b.enfants(parent).filter { gardes?.contains($0.id) != false }.flatMap { e in [(e, k)] + (replies.contains(e.id) ? [] : lignes(e.id, k + 1, gardes: gardes)) }
     }
 
     var body: some View {
@@ -54,7 +56,7 @@ private struct CoursView: View {
                 }.padding(.horizontal, 16).padding(.vertical, 10)
                 Divider()
                 HStack(spacing: 0) {
-                    if sommaire { plan(parties).frame(width: 240); Divider() }
+                    if sommaire { VStack(spacing: 0) { filtre; plan(parties) }.frame(width: 240); Divider() }
                     VStack(spacing: 0) {
                         entete(e, partie); Divider()
                         if let lieu, let d = b.document(lieu.document) { page(d, lieu, e, partie, parties) }
@@ -79,8 +81,20 @@ private struct CoursView: View {
     }
 
     // MARK: Zones
+    /// Une marque retirée de sa dernière partie ne laisse pas un sommaire vide.
+    private var marqueFiltree: String? { b.marquesPosees(formation.id).first { $0.id == cherchee }?.id }
+    @ViewBuilder private var filtre: some View {
+        let presentes = b.marquesPosees(formation.id)
+        if !presentes.isEmpty {
+            Picker(L("marques.parties_affichees", "Parties affichées"), selection: Binding(get: { marqueFiltree }, set: { cherchee = $0 })) {
+                Text(L("marques.toutes_parties", "Toutes les parties")).tag(String?.none)
+                ForEach(presentes) { Label($0.nom, systemImage: $0.symbole.image).tag(Optional($0.id)) }
+            }.labelsHidden().padding(.horizontal, 10).padding(.vertical, 8)
+            Divider()
+        }
+    }
     private func plan(_ parties: [PagesElement]) -> some View {
-        let l = lignes(formation.id), avecPage = Set(parties.map(\.elementId))
+        let l = lignes(formation.id, gardes: marqueFiltree.map { b.marques($0, dans: formation.id) }), avecPage = Set(parties.map(\.elementId))
         return ScrollViewReader { defilement in
             List(selection: Binding(get: { choix }, set: { if let x = $0 { lire(x, parties) } })) {
                 ForEach(l, id: \.element.id) { x in
@@ -89,8 +103,13 @@ private struct CoursView: View {
                         Button { if replies.remove(e.id) == nil { replies.insert(e.id) } } label: { Image(systemName: replie ? "chevron.forward" : "chevron.down").font(.caption2.weight(.semibold)).frame(width: 12, height: 18).contentShape(Rectangle()) }
                             .buttonStyle(.plain).foregroundStyle(.secondary).opacity(dossier ? 1 : 0).disabled(!dossier).accessibilityLabel(replie ? L("formation.deplier", "Déplier") : L("formation.replier", "Replier"))
                         Image(systemName: e.statut.symbole).foregroundStyle(e.statut.couleur).help(e.statut.libelle).accessibilityLabel(e.statut.libelle)
+                        ForEach(b.marques(de: e.id)) { ImageMarque(marque: $0).font(.caption) }
                         Text(e.libelleComplet).fontWeight(x.niveau == 0 ? .medium : .regular).lineLimit(2).foregroundStyle(avecPage.contains(e.id) ? .primary : .secondary).help(e.libelleComplet)
                     }.padding(.leading, CGFloat(x.niveau) * 14).tag(e.id)
+                        .contextMenu {
+                            let siennes = b.marques(de: e.id)
+                            ForEach(b.marques) { m in Toggle(isOn: Binding(get: { siennes.contains(m) }, set: { _ in modele.faire { try $0.basculer(marque: m.id, sur: e.id) } })) { Label(m.nom, systemImage: m.symbole.image) } }
+                        }
                 }
                 if l.isEmpty { Text(L("formation.aucun_chapitre", "Aucun chapitre")).foregroundStyle(.secondary) }
             }.listStyle(.inset)
@@ -116,6 +135,7 @@ private struct CoursView: View {
                 HStack(spacing: 8) { chronoEtNote(e).labelStyle(.titleAndIcon); terminer(e) }
                 HStack(spacing: 8) { chronoEtNote(e).labelStyle(.iconOnly); terminer(e) }
             }
+            if let e { BarreMarques(element: e.id) }
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 14).padding(.vertical, 8)
     }
     @ViewBuilder private func chronoEtNote(_ e: Element?) -> some View {

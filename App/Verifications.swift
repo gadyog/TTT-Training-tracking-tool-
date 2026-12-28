@@ -107,6 +107,14 @@ enum Verifications {
             app.faire { try $0.relier(x.elementId, a: Origine(document: x.document, page: x.fin)) }
             voir("lecture : début corrigé à la main", app.biblio.passages(suivie).last?.debut == x.fin && app.erreur == nil, app.erreur ?? "")
         }
+        // Marques : posées, configurées, gardées par la copie ; le suivi ne change pas.
+        if let x = parties.first?.elementId {
+            let avantMarques = app.biblio.elements, m = Marque(nom: "Essai", symbole: .idee, couleur: "#23864F")
+            app.faire { try $0.enregistrer(m); try $0.basculer(marque: "important", sur: x); try $0.basculer(marque: m.id, sur: x) }
+            voir("marques : posées sur une partie", app.biblio.marques(de: x).map(\.id) == ["important", m.id] && app.biblio.elements == avantMarques, app.erreur ?? "")
+            app.faire { try $0.supprimer(marque: m.id) }
+            voir("marques : la sienne supprimée, l'autre gardée", app.biblio.marques(de: x).map(\.id) == ["important"] && app.erreur == nil, app.erreur ?? "")
+        }
         // Recommencer : le suivi repart de zéro, l'ancien reste relisible.
         let nb = app.biblio.descendants(suivie).count, temps = app.biblio.synthese(suivie).temps
         voir("recommencer : suivi à zéro, contenu intact", temps > 0 && app.recommencer(formation: suivie, .init()) && app.biblio.synthese(suivie).temps == 0 && app.biblio.descendants(suivie).count == nb && app.biblio.descendants(suivie).allSatisfy { $0.statut == .nonCommencee } && app.biblio.documents(de: suivie).count >= 1, app.erreur ?? Duree.texte(temps))

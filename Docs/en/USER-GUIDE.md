@@ -162,7 +162,12 @@ Open this screen from the sidebar, with **Follow the course** in a course, or wi
 | Go to a part | Click it in the outline |
 | More room to read | Hide the outline, with the button to the left of the title |
 | Measure your time | **Start the timer**: it never starts by itself |
+| Mark a part | Click **Important**, **Not applicable for now** or one of your own marks. Click again to remove it |
+| Find the marked parts | Choose a mark at the top of the outline |
+| Create your own marks | The settings button to the right of the marks: a name, a symbol and a color |
 | Finish a part | **Mark as completed**: reaching the last page is not enough |
+
+A mark changes neither the status nor the progress: a part marked as not applicable still counts in the percentage. A right click on a line of the outline also sets a mark.
 
 A part goes from its first page to the one before the next part. If the start is wrong, or if you created the part by hand: go to the right page, then click **Starts on this page**.
 

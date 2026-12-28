@@ -165,6 +165,7 @@ L'IA ne reçoit que des repères et n'écrit jamais de référence elle-même. U
 | `App/ReglagesIA.swift` | Paramètres > Intelligence artificielle |
 | `App/AssistantImport.swift`, `ApercuImport.swift` | Assistant en 8 étapes, aperçu, rapport |
 | `App/LectureView.swift` | « Suivre la formation » : sommaire, page du PDF, notes, avancement |
+| `App/MarquesView.swift` | Marques des parties : les poser, les configurer |
 | `App/BibliothequeView.swift` | Bibliothèque et fiche d'une formation |
 | `App/ConversationView.swift` | Conversation et sources |
 | `App/Verifications.swift` | Parcours complets sans interface (`--verifier`) |
