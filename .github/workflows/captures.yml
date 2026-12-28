@@ -1,0 +1,28 @@
+# Temporary: takes the screenshots of the documentation on this branch only.
+name: Screenshots
+on:
+  push:
+    branches: [suivre-la-formation]
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+          ./construire.sh
+          APP="${TMPDIR:-/tmp}/learningtrack-construction/LearningTrack AI.app/Contents/MacOS/LearningTrackAI"
+          defaults write com.apple.dock autohide -bool true; killall Dock || true; sleep 3
+          for l in fr en ar; do
+            "$APP" --langue $l --captures "$PWD/essai/$l" --apparence clair --essais Tests/Essais --donnees "$RUNNER_TEMP/$l" & P=$!
+            mkdir -p "$RUNNER_TEMP/ecran-$l"
+            for i in $(seq 150); do kill -0 $P 2>/dev/null || break; screencapture -x -t png "$RUNNER_TEMP/ecran-$l/$(printf %03d $i).png" || true; sleep 1; done; kill $P 2>/dev/null || true
+          mkdir -p essai/$l; find "$RUNNER_TEMP/ecran-$l" -name "*.png" | sort | tail -10 | while read f; do cp "$f" essai/$l/; done
+          done
+          ls -l essai/*
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add essai; git commit -qm "Screenshots"; git push origin HEAD:suivre-la-formation
